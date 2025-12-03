@@ -242,14 +242,18 @@ const App: React.FC = () => {
   const renderFogLake = () => {
     // Simple Memory Game Logic
     useEffect(() => {
-        if (memoryCards.length === 0) {
-            const items = ['IMMORTAL', 'RE', 'CHOSO', 'EYAD', '2005', 'DELUSION'];
-            const deck = [...items, ...items]
-                .sort(() => Math.random() - 0.5)
-                .map((val, i) => ({ id: i, val, matched: false }));
-            setMemoryCards(deck);
-        }
-    }, [memoryCards.length]);
+    // reset memory to avoid black screen
+    setFlippedCards([]);
+    setMatchedCards([]);
+
+    const items = ['IMMORTAL', 'RE', 'CHOSO', 'EYAD', '2005', 'DELUSION'];
+    const deck = [...items, ...items]
+        .sort(() => Math.random() - 0.5)
+        .map((val, i) => ({ id: i, val, matched: false }));
+
+    setMemoryCards(deck);
+}, []);
+
 
     const handleCardClick = (index: number) => {
         if (flippedCards.length === 2 || matchedCards.includes(index) || flippedCards.includes(index)) return;
