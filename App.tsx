@@ -100,13 +100,23 @@ const App: React.FC = () => {
                     className="bg-black border border-gray-700 text-white p-3 flex-1 font-mono tracking-widest focus:border-purple-500 focus:outline-none"
                 />
                 <button 
-                    onClick={() => {
-                        if (archiveInput === "IMMORTAL" || archiveInput === "2005") {
-                            advanceStage(Stage.MAP);
-                        } else {
-                            alert("ACCESS DENIED. TRY 'IMMORTAL'");
-                        }
-                    }}
+                   onClick={() => {
+    if (archiveInput === "IMMORTAL" || archiveInput === "2005") {
+        
+        // 1) الانتقال إلى الخريطة
+        advanceStage(Stage.MAP);
+
+        // 2) فتح المرحلة الأولى داخل الخريطة
+        setGameState(prev => ({
+            ...prev,
+            unlockedStage: Stage.MEMORY_HALL
+        }));
+
+    } else {
+        alert("ACCESS DENIED. TRY 'IMMORTAL'");
+    }
+}}
+
                     className="bg-red-900/50 border border-red-500 px-6 text-red-500 hover:bg-red-900 transition-colors"
                 >
                     DECRYPT
